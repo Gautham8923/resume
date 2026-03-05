@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResumeIQ — Match. Optimize. Get Hired.</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Space+Grotesk:wght@300;400;500;600&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#02040a;
+  --deep:#060c1a;
+  --panel:rgba(8,16,36,0.85);
+  --glass:rgba(255,255,255,0.03);
+  --border:rgba(0,212,255,0.12);
+  --border2:rgba(0,212,255,0.25);
+  --cyan:#00d4ff;
+  --lime:#39ff14;
+  --magenta:#ff00aa;
+  --gold:#ffd700;
+  --orange:#ff6b35;
+  --text:#e2f0ff;
+  --muted:#5a7a9a;
+  --glow-cyan:0 0 20px rgba(0,212,255,0.4),0 0 60px rgba(0,212,255,0.15);
+  --glow-lime:0 0 20px rgba(57,255,20,0.4),0 0 60px rgba(57,255,20,0.15);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--void);
+  color:var(--text);
+  font-family:'Space Grotesk',sans-serif;
+  font-size:14px;
+  min-height:100vh;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ── CUSTOM CURSOR ── */
+#cur{position:fixed;width:8px;height:8px;background:var(--cyan);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);box-shadow:var(--glow-cyan);transition:transform .1s;}
+#cur-ring{position:fixed;width:32px;height:32px;border:1px solid rgba(0,212,255,0.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .15s ease;}
+
+/* ── CANVAS BG ── */
+#bgCanvas{position:fixed;inset:0;z-index:0;}
+
+/* ── SCANLINES ── */
+body::after{
+  content:'';position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);
+  animation:scanMove 8s linear infinite;
+}
+@keyframes scanMove{from{background-position:0 0;}to{background-position:0 100px;}}
+
+/* ── LAYOUT ── */
+.app{position:relative;z-index:2;min-height:100vh;}
+
+/* ── HEADER ── */
+header{
+  padding:20px 48px;
+  display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid var(--border);
+  background:rgba(2,4,10,0.7);
+  backdrop-filter:blur(20px);
+  position:sticky;top:0;z-index:50;
+}
+.logo-mark{
+  display:flex;align-items:center;gap:12px;
+}
+.logo-icon{
+  width:38px;height:38px;border:1px solid var(--cyan);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Orbitron',monospace;font-size:14px;font-weight:900;
+  color:var(--cyan);
+  position:relative;
+  animation:borderPulse 3s ease-in-out infinite;
+}
+.logo-icon::before,.logo-icon::after{
+  content:'';position:absolute;
+  width:6px;height:6px;background:var(--cyan);
+}
+.logo-icon::before{top:-3px;right:-3px;}
+.logo-icon::after{bottom:-3px;left:-3px;}
+@keyframes borderPulse{0%,100%{box-shadow:0 0 8px rgba(0,212,255,0.3);}50%{box-shadow:var(--glow-cyan);}}
+.logo-text{font-family:'Orbitron',monospace;font-size:20px;font-weight:900;letter-spacing:0.1em;}
+.logo-text span{color:var(--cyan);}
+.header-center{
+  display:flex;align-items:center;gap:8px;
+}
+.status-dot{width:8px;height:8px;background:var(--lime);border-radius:50%;animation:blink 1.5s ease-in-out infinite;box-shadow:var(--glow-lime);}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.status-text{font-family:'Rajdhani',sans-serif;font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:var(--lime);}
+.header-right{
+  font-family:'Orbitron',monospace;font-size:10px;color:var(--muted);letter-spacing:0.1em;
+}
+#clock{}
+
+/* ── HERO ── */
+.hero{
+  padding:80px 48px 60px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  margin-bottom:32px;
+  padding:8px 20px;
+  background:rgba(0,212,255,0.05);
+  border:1px solid var(--border2);
+  border-radius:2px;
+  font-family:'Rajdhani',sans-serif;
+  font-size:12px;letter-spacing:0.25em;text-transform:uppercase;color:var(--cyan);
+  clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+}
+.hero h1{
+  font-family:'Orbitron',monospace;
+  font-size:clamp(36px,6vw,72px);
+  font-weight:900;
+  line-height:1.0;
+  letter-spacing:-0.02em;
+  margin-bottom:16px;
+}
+.hero h1 .line1{
+  display:block;
+  background:linear-gradient(90deg,#fff 0%,var(--cyan) 50%,#fff 100%);
+  background-size:200% auto;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  animation:shimmer 4s linear infinite;
+}
+.hero h1 .line2{
+  display:block;
+  background:linear-gradient(90deg,var(--lime),var(--cyan),var(--magenta));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  animation:hueShift 5s linear infinite;
+}
+@keyframes shimmer{to{background-position:200% center;}}
+@keyframes hueShift{0%{filter:hue-rotate(0deg);}100%{filter:hue-rotate(360deg);}}
+.hero-sub{
+  font-size:16px;color:var(--muted);font-weight:300;
+  max-width:540px;margin:0 auto 48px;line-height:1.8;
+  font-family:'Space Grotesk',sans-serif;
+}
+.hero-sub strong{color:var(--cyan);}
+
+/* VS CARDS */
+.vs-strip{
+  display:flex;justify-content:center;align-items:stretch;gap:0;
+  max-width:820px;margin:0 auto 60px;
+}
+.vs-card{
+  flex:1;
+  background:var(--panel);
+  border:1px solid var(--border);
+  backdrop-filter:blur(20px);
+  padding:28px;
+  position:relative;
+  overflow:hidden;
+}
+.vs-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+}
+.vs-card.old::before{background:linear-gradient(90deg,var(--magenta),var(--orange));}
+.vs-card.new::before{background:linear-gradient(90deg,var(--cyan),var(--lime));}
+.vs-card.old{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%);}
+.vs-card.new{clip-path:polygon(12px 0,100% 0,100% 100%,0 100%,0 12px);}
+.vs-label{
+  font-family:'Orbitron',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;
+  margin-bottom:16px;display:flex;align-items:center;gap:8px;
+}
+.vs-card.old .vs-label{color:var(--magenta);}
+.vs-card.new .vs-label{color:var(--lime);}
+.vs-divider{
+  width:60px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--panel);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  font-family:'Orbitron',monospace;font-size:18px;font-weight:900;
+  color:var(--gold);
+  text-shadow:0 0 20px var(--gold);
+}
+.vs-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.vs-list li{
+  font-size:13px;color:rgba(226,240,255,0.7);
+  display:flex;align-items:flex-start;gap:10px;
+  font-family:'Space Grotesk',sans-serif;
+}
+.vs-list li .icon{flex-shrink:0;font-size:12px;margin-top:2px;}
+
+/* ── STEP INDICATOR ── */
+.step-bar{
+  display:flex;align-items:center;justify-content:center;
+  gap:0;margin:0 48px 40px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:6px;
+  clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);
+}
+.step-item{
+  flex:1;display:flex;align-items:center;gap:10px;
+  padding:12px 20px;
+  cursor:pointer;transition:background .3s;
+  position:relative;
+}
+.step-item.active{background:rgba(0,212,255,0.08);}
+.step-num{
+  width:28px;height:28px;
+  border:1px solid var(--muted);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Orbitron',monospace;font-size:11px;font-weight:700;
+  color:var(--muted);flex-shrink:0;
+  transition:all .3s;
+  clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%);
+}
+.step-item.active .step-num{border-color:var(--cyan);color:var(--cyan);background:rgba(0,212,255,0.1);box-shadow:var(--glow-cyan);}
+.step-item.done .step-num{border-color:var(--lime);color:var(--lime);background:rgba(57,255,20,0.1);}
+.step-label{font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:600;letter-spacing:0.05em;}
+.step-desc{font-size:11px;color:var(--muted);}
+.step-connector{width:40px;height:1px;background:var(--border);flex-shrink:0;}
+
+/* ── PANELS ── */
+.panel{display:none;}
+.panel.active{display:block;}
+
+/* ── INPUT PANEL ── */
+.input-zone{padding:0 48px;}
+.input-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:20px;}
+.input-block{
+  background:var(--panel);
+  border:1px solid var(--border);
+  backdrop-filter:blur(20px);
+  position:relative;overflow:hidden;
+  transition:border-color .3s,box-shadow .3s;
+  clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));
+}
+.input-block:focus-within{
+  border-color:var(--cyan);
+  box-shadow:0 0 30px rgba(0,212,255,0.1),inset 0 0 30px rgba(0,212,255,0.02);
+}
+.input-block::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.input-block:focus-within::before{opacity:1;}
+.ib-header{
+  padding:14px 20px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.ib-title{
+  font-family:'Orbitron',monospace;font-size:12px;font-weight:700;letter-spacing:0.1em;
+  display:flex;align-items:center;gap:10px;
+}
+.ib-icon{
+  width:24px;height:24px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;
+  border:1px solid var(--border);
+}
+.wc{font-family:'Orbitron',monospace;font-size:10px;color:var(--muted);}
+textarea{
+  width:100%;background:transparent;border:none;outline:none;
+  color:var(--text);font-family:'Space Grotesk',sans-serif;
+  font-size:13px;line-height:1.8;padding:16px 20px;resize:vertical;min-height:240px;
+}
+textarea::placeholder{color:rgba(90,122,154,0.5);font-style:italic;}
+
+/* SETTINGS ROW */
+.settings-row{
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;
+  margin-bottom:24px;
+}
+.sf{display:flex;flex-direction:column;gap:6px;}
+.sf label{
+  font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:600;
+  letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);
+}
+.sf input,.sf select{
+  background:var(--panel);border:1px solid var(--border);
+  color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:13px;
+  padding:10px 14px;outline:none;
+  transition:border-color .3s;
+  clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);
+}
+.sf input:focus,.sf select:focus{border-color:var(--cyan);}
+.sf select option{background:#060c1a;}
+
+/* LAUNCH BUTTON */
+.launch-btn{
+  width:100%;padding:20px;
+  background:transparent;
+  border:1px solid var(--cyan);
+  color:var(--cyan);
+  font-family:'Orbitron',monospace;font-size:15px;font-weight:700;letter-spacing:0.15em;
+  cursor:none;
+  position:relative;overflow:hidden;
+  transition:color .4s;
+  clip-path:polygon(16px 0,100% 0,calc(100% - 16px) 100%,0 100%);
+  display:flex;align-items:center;justify-content:center;gap:16px;
+}
+.launch-btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--cyan),var(--lime));
+  transform:translateX(-101%);
+  transition:transform .5s cubic-bezier(.4,0,.2,1);
+}
+.launch-btn:hover::before{transform:translateX(0);}
+.launch-btn:hover{color:#000;}
+.launch-btn span{position:relative;z-index:1;}
+.launch-btn:disabled{opacity:.4;cursor:not-allowed;}
+.btn-scan{
+  width:30px;height:30px;border:1px solid currentColor;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;position:relative;z-index:1;
+  animation:rotateSlow 4s linear infinite;
+}
+@keyframes rotateSlow{to{transform:rotate(360deg);}}
+
+/* ── LOADING ── */
+#loadScreen{
+  display:none;position:fixed;inset:0;z-index:200;
+  background:rgba(2,4,10,0.97);
+  flex-direction:column;align-items:center;justify-content:center;gap:32px;
+}
+#loadScreen.on{display:flex;}
+.load-ring{
+  position:relative;width:120px;height:120px;
+}
+.load-ring svg{position:absolute;inset:0;animation:spinRing 1.5s linear infinite;}
+.load-ring svg:nth-child(2){animation-duration:2.5s;animation-direction:reverse;opacity:.5;}
+.load-ring svg:nth-child(3){animation-duration:3.5s;opacity:.25;}
+.load-center{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:'Orbitron',monospace;
+}
+.load-pct{font-size:22px;font-weight:900;color:var(--cyan);line-height:1;}
+.load-pct-sub{font-size:9px;letter-spacing:0.2em;color:var(--muted);}
+@keyframes spinRing{to{transform:rotate(360deg);}}
+.load-title{font-family:'Orbitron',monospace;font-size:18px;font-weight:700;color:var(--text);letter-spacing:0.1em;}
+.load-steps-list{display:flex;flex-direction:column;gap:6px;width:320px;}
+.ls{
+  display:flex;align-items:center;gap:12px;
+  font-family:'Rajdhani',sans-serif;font-size:14px;letter-spacing:0.05em;
+  color:var(--muted);opacity:.4;
+  transition:all .5s;
+}
+.ls.on{opacity:1;color:var(--text);}
+.ls.ok{opacity:.6;color:var(--lime);}
+.ls-dot{width:6px;height:6px;background:currentColor;border-radius:50%;flex-shrink:0;}
+
+/* ── RESULTS ── */
+.results-zone{padding:0 48px;}
+
+/* SCORE ROW */
+.score-strip{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+  margin-bottom:28px;
+}
+.sc{
+  background:var(--panel);border:1px solid var(--border);
+  backdrop-filter:blur(20px);
+  padding:20px 16px;text-align:center;
+  position:relative;overflow:hidden;
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+  transition:transform .3s;cursor:default;
+}
+.sc:hover{transform:translateY(-4px);}
+.sc::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+}
+.sc.c1::after{background:var(--cyan);}
+.sc.c2::after{background:var(--lime);}
+.sc.c3::after{background:var(--gold);}
+.sc.c4::after{background:var(--magenta);}
+.sc-ring{
+  width:70px;height:70px;margin:0 auto 10px;position:relative;
+}
+.sc-ring svg{transform:rotate(-90deg);}
+.sc-ring-val{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:'Orbitron',monospace;font-size:16px;font-weight:900;
+}
+.sc.c1 .sc-ring-val{color:var(--cyan);}
+.sc.c2 .sc-ring-val{color:var(--lime);}
+.sc.c3 .sc-ring-val{color:var(--gold);}
+.sc.c4 .sc-ring-val{color:var(--magenta);}
+.sc-name{font-family:'Rajdhani',sans-serif;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);}
+
+/* RESULT GRID */
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;}
+.rc{
+  background:var(--panel);border:1px solid var(--border);
+  backdrop-filter:blur(20px);overflow:hidden;
+  position:relative;
+}
+.rc::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);}
+.rc-h{
+  padding:14px 20px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.rc-title{
+  font-family:'Orbitron',monospace;font-size:12px;font-weight:700;letter-spacing:0.08em;
+  display:flex;align-items:center;gap:8px;
+}
+.rc-body{padding:16px 20px;}
+.tag{
+  font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  padding:3px 10px;
+  clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%);
+}
+.tg{background:rgba(57,255,20,0.1);color:var(--lime);}
+.tb{background:rgba(0,212,255,0.1);color:var(--cyan);}
+.ty{background:rgba(255,215,0,0.1);color:var(--gold);}
+.tm{background:rgba(255,0,170,0.1);color:var(--magenta);}
+
+/* CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:6px;}
+.chip{
+  font-size:11px;font-weight:600;padding:4px 10px;font-family:'Rajdhani',sans-serif;letter-spacing:0.05em;
+  clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%);
+}
+.chip-ok{background:rgba(57,255,20,0.08);color:var(--lime);border:1px solid rgba(57,255,20,0.2);}
+.chip-miss{background:rgba(255,0,170,0.08);color:var(--magenta);border:1px solid rgba(255,0,170,0.2);}
+.chip-part{background:rgba(255,215,0,0.08);color:var(--gold);border:1px solid rgba(255,215,0,0.2);}
+
+/* COMP BARS */
+.comp-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.comp-name{font-size:12px;color:var(--text);width:130px;flex-shrink:0;font-family:'Rajdhani',sans-serif;font-weight:500;letter-spacing:0.03em;}
+.comp-track{flex:1;height:3px;background:rgba(255,255,255,0.05);position:relative;overflow:hidden;}
+.comp-fill{height:100%;transition:width 1.2s cubic-bezier(.4,0,.2,1);}
+.comp-pct{font-family:'Orbitron',monospace;font-size:10px;width:28px;text-align:right;}
+
+/* BULLET CARDS */
+.bullet-card{
+  margin-bottom:10px;
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.05);
+  padding:12px 14px;
+}
+.before-label{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--magenta);font-family:'Rajdhani',sans-serif;margin-bottom:4px;}
+.after-label{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--lime);font-family:'Rajdhani',sans-serif;margin-bottom:4px;margin-top:8px;}
+.bullet-text{font-size:12px;line-height:1.6;color:rgba(226,240,255,0.75);}
+.bullet-text.good{color:var(--text);}
+
+/* ATS */
+.ats-row{
+  display:flex;align-items:center;gap:12px;
+  padding:9px 12px;margin-bottom:6px;
+  background:rgba(255,255,255,0.02);
+  border-left:2px solid transparent;
+}
+.ats-row.pass{border-color:var(--lime);}
+.ats-row.fail{border-color:var(--magenta);}
+.ats-icon{font-size:14px;flex-shrink:0;}
+.ats-label{flex:1;font-size:12px;color:var(--text);}
+.ats-note{font-size:11px;color:var(--muted);}
+.ats-badge{font-family:'Orbitron',monospace;font-size:9px;font-weight:700;letter-spacing:0.1em;}
+.pass .ats-badge{color:var(--lime);}
+.fail .ats-badge{color:var(--magenta);}
+
+/* NARRATIVE */
+.narrative{
+  font-size:14px;line-height:1.9;
+  color:var(--text);
+  font-family:'Space Grotesk',sans-serif;font-weight:300;
+  padding:16px;
+  border-left:2px solid var(--cyan);
+  background:rgba(0,212,255,0.03);
+  font-style:italic;
+}
+
+/* NEXT BTN */
+.next-btn{
+  width:100%;padding:18px;
+  background:transparent;border:1px solid var(--lime);color:var(--lime);
+  font-family:'Orbitron',monospace;font-size:13px;font-weight:700;letter-spacing:0.12em;
+  cursor:none;position:relative;overflow:hidden;
+  transition:color .4s;
+  clip-path:polygon(16px 0,100% 0,calc(100% - 16px) 100%,0 100%);
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  margin-bottom:20px;
+}
+.next-btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--lime),var(--cyan));
+  transform:translateX(-101%);transition:transform .4s ease;
+}
+.next-btn:hover::before{transform:translateX(0);}
+.next-btn:hover{color:#000;}
+.next-btn span{position:relative;z-index:1;}
+
+/* RESUME OUTPUT */
+.resume-out{
+  background:var(--panel);border:1px solid var(--border);
+  backdrop-filter:blur(20px);overflow:hidden;margin-bottom:20px;
+}
+.ro-header{
+  padding:16px 24px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.ro-title{font-family:'Orbitron',monospace;font-size:14px;font-weight:700;letter-spacing:0.08em;color:var(--cyan);}
+.copy-btn{
+  padding:8px 20px;background:transparent;
+  border:1px solid var(--cyan);color:var(--cyan);
+  font-family:'Orbitron',monospace;font-size:10px;letter-spacing:0.1em;
+  cursor:none;transition:all .3s;
+  clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);
+}
+.copy-btn:hover{background:rgba(0,212,255,0.1);}
+.ro-body{
+  padding:28px 32px;font-size:13px;line-height:1.9;
+  color:var(--text);white-space:pre-wrap;
+  font-family:'Space Grotesk',sans-serif;
+  max-height:480px;overflow-y:auto;
+}
+.ro-body::-webkit-scrollbar{width:3px;}
+.ro-body::-webkit-scrollbar-thumb{background:var(--border2);}
+
+.back-btn{
+  width:100%;padding:16px;
+  background:transparent;border:1px solid var(--border);color:var(--muted);
+  font-family:'Orbitron',monospace;font-size:12px;letter-spacing:0.12em;cursor:none;
+  clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);
+}
+
+/* ── FOOTER ── */
+footer{
+  text-align:center;padding:32px;
+  border-top:1px solid var(--border);
+  font-family:'Rajdhani',sans-serif;font-size:13px;letter-spacing:0.1em;
+  color:var(--muted);position:relative;z-index:2;
+}
+footer strong{color:var(--cyan);}
+
+@media(max-width:768px){
+  .input-grid,.rg,.score-strip,.settings-row{grid-template-columns:1fr;}
+  .vs-strip{flex-direction:column;}
+  header{padding:14px 20px;}
+  .hero{padding:50px 20px 40px;}
+  .input-zone,.results-zone{padding:0 16px;}
+  h1{font-size:32px;}
+}
+
+/* ── PAYMENT MODAL ── */
+#payModal{display:none;position:fixed;inset:0;z-index:300;background:rgba(2,4,10,0.96);backdrop-filter:blur(16px);align-items:center;justify-content:center;}
+#payModal.on{display:flex;}
+.pay-box{position:relative;width:min(560px,95vw);background:var(--panel);border:1px solid var(--border2);clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,24px 100%,0 calc(100% - 24px));animation:modalIn .4s cubic-bezier(.34,1.56,.64,1);}
+@keyframes modalIn{from{opacity:0;transform:scale(.88) translateY(30px);}to{opacity:1;transform:scale(1) translateY(0);}}
+.pay-box::before,.pay-box::after{content:'';position:absolute;width:20px;height:20px;}
+.pay-box::before{top:0;right:0;border-top:2px solid var(--cyan);border-right:2px solid var(--cyan);}
+.pay-box::after{bottom:0;left:0;border-bottom:2px solid var(--lime);border-left:2px solid var(--lime);}
+.pay-close{position:absolute;top:14px;right:18px;font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--muted);background:none;border:none;cursor:none;transition:color .2s;z-index:1;}
+.pay-close:hover{color:var(--magenta);}
+.pay-header{padding:28px 32px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:16px;}
+.pay-badge{width:44px;height:44px;flex-shrink:0;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:20px;animation:borderPulse 2s ease-in-out infinite;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);}
+.pay-htitle{font-family:'Orbitron',monospace;font-size:15px;font-weight:700;color:var(--gold);}
+.pay-hsub{font-size:12px;color:var(--muted);margin-top:2px;}
+.pay-body{padding:24px 32px;}
+.plan-toggle{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px;}
+.plan-card{padding:14px 16px;background:rgba(255,255,255,0.02);border:1px solid var(--border);cursor:none;transition:all .3s;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);position:relative;}
+.plan-card.selected{border-color:var(--cyan);background:rgba(0,212,255,0.05);}
+.plan-card.popular::before{content:'POPULAR';position:absolute;top:-1px;right:12px;font-family:'Orbitron',monospace;font-size:8px;font-weight:700;letter-spacing:.15em;background:var(--cyan);color:#000;padding:2px 8px;}
+.plan-name{font-family:'Orbitron',monospace;font-size:12px;font-weight:700;color:var(--text);margin-bottom:4px;}
+.plan-price{font-family:'Orbitron',monospace;font-size:22px;font-weight:900;color:var(--cyan);}
+.plan-price span{font-size:12px;font-weight:400;color:var(--muted);}
+.plan-desc{font-size:11px;color:var(--muted);margin-top:4px;}
+.qr-section{display:flex;gap:24px;align-items:center;background:rgba(255,255,255,0.02);border:1px solid var(--border);padding:20px;margin-bottom:20px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);}
+.qr-wrap{flex-shrink:0;padding:10px;background:#fff;border:2px solid var(--cyan);position:relative;box-shadow:0 0 30px rgba(0,212,255,0.3);animation:qrPulse 3s ease-in-out infinite;}
+@keyframes qrPulse{0%,100%{box-shadow:0 0 20px rgba(0,212,255,0.2);}50%{box-shadow:0 0 40px rgba(0,212,255,0.5),0 0 80px rgba(0,212,255,0.2);}}
+#qrCanvas{display:block;}
+.qr-info{flex:1;}
+.qr-label{font-family:'Orbitron',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--lime);margin-bottom:8px;}
+.qr-amount{font-family:'Orbitron',monospace;font-size:28px;font-weight:900;color:var(--gold);margin-bottom:4px;}
+.qr-upi{font-size:12px;color:var(--muted);margin-bottom:12px;}
+.qr-upi strong{color:var(--cyan);}
+.qr-timer{display:flex;align-items:center;gap:8px;font-family:'Orbitron',monospace;font-size:13px;font-weight:700;color:var(--text);}
+.qr-timer-dot{width:6px;height:6px;background:var(--lime);border-radius:50%;animation:blink 1s ease-in-out infinite;}
+#timerVal{color:var(--lime);}
+.pay-methods{display:flex;gap:8px;margin-bottom:20px;}
+.pm{flex:1;padding:10px 8px;text-align:center;background:rgba(255,255,255,0.02);border:1px solid var(--border);font-size:11px;font-family:'Rajdhani',sans-serif;letter-spacing:.05em;color:var(--muted);clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%);}
+.pm .pm-icon{font-size:18px;display:block;margin-bottom:3px;}
+.pm:hover{border-color:var(--cyan);color:var(--cyan);}
+.pay-confirm{width:100%;padding:16px;background:transparent;border:1px solid var(--gold);color:var(--gold);font-family:'Orbitron',monospace;font-size:13px;font-weight:700;letter-spacing:.12em;cursor:none;position:relative;overflow:hidden;transition:color .4s;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);}
+.pay-confirm::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--gold),var(--orange));transform:translateX(-101%);transition:transform .4s ease;}
+.pay-confirm:hover::before{transform:translateX(0);}
+.pay-confirm:hover{color:#000;}
+.pay-confirm span{position:relative;z-index:1;}
+.pay-success{display:none;flex-direction:column;align-items:center;justify-content:center;padding:48px 32px;text-align:center;gap:16px;}
+.pay-success.on{display:flex;}
+.pay-success .s-icon{font-size:56px;animation:successPop .5s cubic-bezier(.34,1.56,.64,1);}
+@keyframes successPop{from{transform:scale(0);}to{transform:scale(1);}}
+.pay-success h3{font-family:'Orbitron',monospace;font-size:18px;font-weight:900;color:var(--lime);}
+.pay-success p{font-size:13px;color:var(--muted);line-height:1.7;}
+.txn-id{font-family:'Orbitron',monospace;font-size:11px;color:var(--cyan);background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);padding:6px 14px;letter-spacing:.1em;}
+.unlock-btn{padding:10px 22px;background:transparent;border:1px solid var(--gold);color:var(--gold);font-family:'Orbitron',monospace;font-size:10px;font-weight:700;letter-spacing:.12em;cursor:none;transition:all .3s;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);display:flex;align-items:center;gap:8px;animation:goldGlow 2.5s ease-in-out infinite;}
+@keyframes goldGlow{0%,100%{box-shadow:0 0 8px rgba(255,215,0,0.2);}50%{box-shadow:0 0 20px rgba(255,215,0,0.5),0 0 40px rgba(255,215,0,0.2);}}
+.unlock-btn:hover{background:rgba(255,215,0,0.08);}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+<canvas id="bgCanvas"></canvas>
+
+<!-- LOADING -->
+<div id="loadScreen">
+  <div class="load-ring">
+    <svg width="120" height="120" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(0,212,255,0.2)" stroke-width="1"/>
+      <circle cx="60" cy="60" r="50" fill="none" stroke="var(--cyan)" stroke-width="2" stroke-linecap="round" stroke-dasharray="80 235"/>
+    </svg>
+    <svg width="120" height="120" viewBox="0 0 120 120" style="position:absolute;inset:0">
+      <circle cx="60" cy="60" r="38" fill="none" stroke="rgba(57,255,20,0.2)" stroke-width="1"/>
+      <circle cx="60" cy="60" r="38" fill="none" stroke="var(--lime)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="50 189"/>
+    </svg>
+    <svg width="120" height="120" viewBox="0 0 120 120" style="position:absolute;inset:0">
+      <circle cx="60" cy="60" r="26" fill="none" stroke="rgba(255,0,170,0.2)" stroke-width="1"/>
+      <circle cx="60" cy="60" r="26" fill="none" stroke="var(--magenta)" stroke-width="1" stroke-linecap="round" stroke-dasharray="30 133"/>
+    </svg>
+    <div class="load-center"><div class="load-pct" id="loadPct">0</div><div class="load-pct-sub">%</div></div>
+  </div>
+  <div class="load-title">ANALYZING RESUME MATRIX</div>
+  <div class="load-steps-list">
+    <div class="ls" id="ls1"><div class="ls-dot"></div> Parsing resume content</div>
+    <div class="ls" id="ls2"><div class="ls-dot"></div> Mapping JD competencies</div>
+    <div class="ls" id="ls3"><div class="ls-dot"></div> Quantifying impact statements</div>
+    <div class="ls" id="ls4"><div class="ls-dot"></div> Running ATS compatibility checks</div>
+    <div class="ls" id="ls5"><div class="ls-dot"></div> Crafting cognitive narrative</div>
+    <div class="ls" id="ls6"><div class="ls-dot"></div> Building tailored resume</div>
+  </div>
+</div>
+
+<div class="app">
+
+<!-- HEADER -->
+<header>
+  <div class="logo-mark">
+    <div class="logo-icon">IQ</div>
+    <div class="logo-text">Resume<span>IQ</span></div>
+  </div>
+  <div class="header-center">
+    <div class="status-dot"></div>
+    <div class="status-text">AI Engine Online</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:14px;">
+    <button class="unlock-btn" onclick="openPay()">⚡ UNLOCK PREMIUM</button>
+    <div class="header-right" id="clock">00:00:00</div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">⚡ Recruiter-Trained AI · ATS-Optimized · JD-Matched</div>
+  <h1>
+    <span class="line1">MATCH YOUR RESUME</span>
+    <span class="line2">TO EVERY JOB.</span>
+  </h1>
+  <p class="hero-sub">
+    Paste your resume + job description.<br>
+    Get <strong>role-specific</strong>, <strong>impact-quantified</strong>, <strong>ATS-ready</strong> output in 60 seconds.
+  </p>
+
+  <div class="vs-strip">
+    <div class="vs-card old">
+      <div class="vs-label">✗ Other Platforms</div>
+      <ul class="vs-list">
+        <li><span class="icon">◻</span> Generic formatting checks</li>
+        <li><span class="icon">◻</span> Grammar corrections only</li>
+        <li><span class="icon">◻</span> Basic keyword stuffing</li>
+        <li><span class="icon">◻</span> Template design only</li>
+      </ul>
+    </div>
+    <div class="vs-divider">VS</div>
+    <div class="vs-card new">
+      <div class="vs-label">✓ ResumeIQ Platform</div>
+      <ul class="vs-list">
+        <li><span class="icon">◈</span> Recruiter-Trained AI formatting</li>
+        <li><span class="icon">◈</span> Role-specific competency mapping</li>
+        <li><span class="icon">◈</span> Impact quantification score</li>
+        <li><span class="icon">◈</span> ATS + Human checks</li>
+        <li><span class="icon">◈</span> Cognitive narrative generation</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- STEP BAR -->
+<div class="step-bar">
+  <div class="step-item active" id="st1">
+    <div class="step-num" id="sn1">01</div>
+    <div><div class="step-label">INPUT</div><div class="step-desc">Resume + JD</div></div>
+  </div>
+  <div class="step-connector"></div>
+  <div class="step-item" id="st2">
+    <div class="step-num" id="sn2">02</div>
+    <div><div class="step-label">ANALYSIS</div><div class="step-desc">Scores & Gaps</div></div>
+  </div>
+  <div class="step-connector"></div>
+  <div class="step-item" id="st3">
+    <div class="step-num" id="sn3">03</div>
+    <div><div class="step-label">OUTPUT</div><div class="step-desc">Tailored Resume</div></div>
+  </div>
+</div>
+
+<!-- PANEL 1 -->
+<div class="panel active" id="p1">
+  <div class="input-zone">
+    <div class="input-grid">
+      <div class="input-block">
+        <div class="ib-header">
+          <div class="ib-title"><div class="ib-icon">📄</div> YOUR RESUME</div>
+          <div class="wc" id="rc1">000 WORDS</div>
+        </div>
+        <textarea id="resumeIn" placeholder="Paste your current resume here…
+
+John Smith | john@email.com
+Software Engineer at Acme Corp (2021–2024)
+- Built web application features
+- Worked on backend APIs with team
+- Helped optimize database queries
+B.Tech CS, VIT 2021 | Python, JS, React, SQL"></textarea>
+      </div>
+      <div class="input-block">
+        <div class="ib-header">
+          <div class="ib-title"><div class="ib-icon">🎯</div> JOB DESCRIPTION</div>
+          <div class="wc" id="rc2">000 WORDS</div>
+        </div>
+        <textarea id="jdIn" placeholder="Paste the target job description here…
+
+Senior Software Engineer — FinTech
+We need a Senior SWE to build scalable microservices handling $10M+ daily transactions. Lead architecture decisions, mentor junior engineers. Need Python, React, PostgreSQL, AWS. 3+ years backend experience. Financial systems experience preferred."></textarea>
+      </div>
+    </div>
+    <div class="settings-row">
+      <div class="sf">
+        <label>Target Role</label>
+        <input type="text" id="tRole" placeholder="e.g. Product Manager, SWE…">
+      </div>
+      <div class="sf">
+        <label>Industry</label>
+        <select id="tInd">
+          <option value="">Auto-detect from JD</option>
+          <option>Technology / SaaS</option>
+          <option>Finance / FinTech</option>
+          <option>Consulting</option>
+          <option>Healthcare</option>
+          <option>E-Commerce</option>
+          <option>Manufacturing</option>
+          <option>Education</option>
+        </select>
+      </div>
+      <div class="sf">
+        <label>Experience Level</label>
+        <select id="tExp">
+          <option value="">Auto-detect</option>
+          <option>Fresher / Entry Level</option>
+          <option>1–3 Years</option>
+          <option>3–6 Years</option>
+          <option>6–10 Years</option>
+          <option>10+ Years / Senior</option>
+        </select>
+      </div>
+    </div>
+    <button class="launch-btn" id="launchBtn" onclick="launch()">
+      <div class="btn-scan">⟳</div>
+      <span>ANALYZE & TAILOR MY RESUME</span>
+      <div class="btn-scan" style="animation-direction:reverse">⟳</div>
+    </button>
+  </div>
+</div>
+
+<!-- PANEL 2 -->
+<div class="panel" id="p2">
+  <div class="results-zone">
+    <div class="score-strip" id="scoreStrip"></div>
+    <div class="rg" id="resGrid"></div>
+    <button class="next-btn" onclick="goTo(3)"><span>▶ VIEW TAILORED RESUME OUTPUT</span></button>
+  </div>
+</div>
+
+<!-- PANEL 3 -->
+<div class="panel" id="p3">
+  <div class="results-zone">
+    <div class="resume-out">
+      <div class="ro-header">
+        <div class="ro-title">◈ TAILORED RESUME — OPTIMIZED FOR THIS JD</div>
+        <button class="copy-btn" onclick="doCopy()">COPY TO CLIPBOARD</button>
+      </div>
+      <div class="ro-body" id="roBody"></div>
+    </div>
+    <button class="back-btn" onclick="goTo(1)">← ANALYZE ANOTHER RESUME</button>
+  </div>
+</div>
+
+</div><!-- .app -->
+
+<!-- PAYMENT MODAL -->
+<div id="payModal">
+  <div class="pay-box">
+    <button class="pay-close" onclick="closePay()">✕ CLOSE</button>
+
+    <!-- MAIN PAYMENT VIEW -->
+    <div id="payMain">
+      <div class="pay-header">
+        <div class="pay-badge">⚡</div>
+        <div>
+          <div class="pay-htitle">UNLOCK PREMIUM ACCESS</div>
+          <div class="pay-hsub">One-time payment · Instant access · No subscription</div>
+        </div>
+      </div>
+      <div class="pay-body">
+        <!-- PLANS -->
+        <div class="plan-toggle">
+          <div class="plan-card selected" id="plan1" onclick="selectPlan(1,99)">
+            <div class="plan-name">SINGLE REVIEW</div>
+            <div class="plan-price">₹99<span> / review</span></div>
+            <div class="plan-desc">1 tailored resume · Full report · ATS check</div>
+          </div>
+          <div class="plan-card popular" id="plan2" onclick="selectPlan(2,249)">
+            <div class="plan-name">PRO BUNDLE</div>
+            <div class="plan-price">₹249<span> / 5 reviews</span></div>
+            <div class="plan-desc">5 resumes · Priority AI · Cognitive narrative</div>
+          </div>
+        </div>
+
+        <!-- QR CODE -->
+        <div class="qr-section">
+          <div class="qr-wrap">
+            <canvas id="qrCanvas" width="130" height="130"></canvas>
+          </div>
+          <div class="qr-info">
+            <div class="qr-label">◈ Scan to Pay</div>
+            <div class="qr-amount" id="qrAmount">₹99</div>
+            <div class="qr-upi">UPI ID: <strong>resumeiq@dummyupi</strong></div>
+            <div class="qr-timer">
+              <div class="qr-timer-dot"></div>
+              QR expires in <span id="timerVal">10:00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAYMENT METHODS -->
+        <div class="pay-methods">
+          <div class="pm"><span class="pm-icon">📱</span>GPay</div>
+          <div class="pm"><span class="pm-icon">💜</span>PhonePe</div>
+          <div class="pm"><span class="pm-icon">🅿️</span>Paytm</div>
+          <div class="pm"><span class="pm-icon">🏦</span>Net Banking</div>
+          <div class="pm"><span class="pm-icon">💳</span>Card</div>
+        </div>
+
+        <button class="pay-confirm" onclick="confirmPay()">
+          <span>⚡ I HAVE PAID — ACTIVATE MY ACCESS</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- SUCCESS VIEW -->
+    <div class="pay-success" id="paySuccess">
+      <div class="s-icon">🎉</div>
+      <h3>PAYMENT SUCCESSFUL!</h3>
+      <p>Your premium access has been activated.<br>You now have unlimited resume tailoring.</p>
+      <div class="txn-id" id="txnId">TXN: RIQ-XXXXXXXX</div>
+      <button class="pay-confirm" onclick="closePay()" style="max-width:260px;margin-top:8px;">
+        <span>▶ START ANALYZING</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<footer>Built with <strong>Recruiter-Trained AI</strong> · ResumeIQ gets you <strong>shortlisted</strong>, not just formatted. &nbsp;·&nbsp; <a href="javascript:openPay()" style="color:var(--gold);text-decoration:none;font-family:'Orbitron',monospace;font-size:11px;letter-spacing:.1em;">⚡ UPGRADE</a></footer>
+
+<script>
+/* ── CURSOR ── */
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function animCur(){
+  cur.style.left=mx+'px';cur.style.top=my+'px';
+  rx+=(mx-rx)*.1;ry+=(my-ry)*.1;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(animCur);
+})();
+document.querySelectorAll('button,a,textarea,input,select,.sc').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.width='50px';ring.style.height='50px';ring.style.borderColor='var(--cyan)';});
+  el.addEventListener('mouseleave',()=>{ring.style.width='32px';ring.style.height='32px';ring.style.borderColor='rgba(0,212,255,0.5)';});
+});
+
+/* ── CLOCK ── */
+setInterval(()=>{
+  const n=new Date();
+  document.getElementById('clock').textContent=
+    String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')+':'+String(n.getSeconds()).padStart(2,'0');
+},1000);
+
+/* ── CANVAS PARTICLES ── */
+const canvas=document.getElementById('bgCanvas');
+const ctx=canvas.getContext('2d');
+let W,H,pts=[];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;initPts();}
+function initPts(){
+  pts=[];
+  const n=Math.floor(W*H/18000);
+  for(let i=0;i<n;i++)pts.push({
+    x:Math.random()*W,y:Math.random()*H,
+    vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,
+    r:Math.random()*1.5+.3,
+    color:['rgba(0,212,255,','rgba(57,255,20,','rgba(255,0,170,'][Math.floor(Math.random()*3)]
+  });
+}
+function drawPts(){
+  ctx.clearRect(0,0,W,H);
+  pts.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0)p.x=W;if(p.x>W)p.x=0;
+    if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=p.color+'0.6)';ctx.fill();
+  });
+  pts.forEach((a,i)=>{
+    for(let j=i+1;j<pts.length;j++){
+      const b=pts[j];const d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<100){
+        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+        ctx.strokeStyle='rgba(0,212,255,'+(1-d/100)*.08+')';
+        ctx.lineWidth=.5;ctx.stroke();
+      }
+    }
+  });
+  requestAnimationFrame(drawPts);
+}
+window.addEventListener('resize',resize);resize();drawPts();
+
+/* ── WORD COUNT ── */
+const wc=t=>t.trim().split(/\s+/).filter(Boolean).length;
+document.getElementById('resumeIn').addEventListener('input',function(){
+  document.getElementById('rc1').textContent=String(wc(this.value)).padStart(3,'0')+' WORDS';
+});
+document.getElementById('jdIn').addEventListener('input',function(){
+  document.getElementById('rc2').textContent=String(wc(this.value)).padStart(3,'0')+' WORDS';
+});
+
+/* ── NAVIGATION ── */
+function goTo(n){
+  document.querySelectorAll('.panel').forEach((p,i)=>p.classList.toggle('active',i+1===n));
+  ['st1','st2','st3'].forEach((id,i)=>{
+    const el=document.getElementById(id);
+    el.classList.remove('active','done');
+    if(i+1===n)el.classList.add('active');
+    if(i+1<n)el.classList.add('done');
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ── RING CHART ── */
+function ringChart(val,color){
+  const r=30,c=2*Math.PI*r,fill=c*(val/100);
+  return `<svg width="70" height="70" viewBox="0 0 70 70"><circle cx="35" cy="35" r="${r}" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="4"/><circle cx="35" cy="35" r="${r}" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${fill} ${c}" transform="rotate(-90 35 35)" style="transition:stroke-dasharray 1.2s ease"/></svg>`;
+}
+
+/* ── LAUNCH ── */
+async function launch(){
+  const res=document.getElementById('resumeIn').value.trim();
+  const jd=document.getElementById('jdIn').value.trim();
+  if(!res||!jd){alert('Please provide both your resume and a job description.');return;}
+  document.getElementById('launchBtn').disabled=true;
+
+  const overlay=document.getElementById('loadScreen');
+  overlay.classList.add('on');
+  const pctEl=document.getElementById('loadPct');
+  let pct=0;const pctTick=setInterval(()=>{if(pct<95)pct+=Math.random()*3;pctEl.textContent=Math.min(99,Math.floor(pct));},200);
+
+  const steps=['ls1','ls2','ls3','ls4','ls5','ls6'];
+  let si=0;
+  const stTick=setInterval(()=>{
+    if(si>0)document.getElementById(steps[si-1]).classList.replace('on','ok');
+    if(si<steps.length)document.getElementById(steps[si]).classList.add('on');
+    si++;
+  },900);
+
+  try{
+    const tr=document.getElementById('tRole').value;
+    const ti=document.getElementById('tInd').value;
+    const te=document.getElementById('tExp').value;
+    const prompt=`You are a recruiter-trained AI resume analyst. Return ONLY valid JSON — no markdown, no backticks, nothing outside the JSON object.
+
+RESUME:
+${res}
+
+JOB DESCRIPTION:
+${jd}
+${tr?'\nTARGET ROLE: '+tr:''}${ti?'\nINDUSTRY: '+ti:''}${te?'\nEXP LEVEL: '+te:''}
+
+Return exactly:
+{
+  "scores":{"match":<0-100>,"impact":<0-100>,"ats":<0-100>,"keywords":<0-100>},
+  "matched":["up to 10 JD keywords found in resume"],
+  "missing":["up to 10 critical JD keywords NOT in resume"],
+  "partial":["up to 5 partially matching keywords"],
+  "competencies":[{"name":"<competency>","score":<0-100>}],
+  "bullets":[{"old":"<weak bullet from resume>","new":"<improved quantified version>"}],
+  "narrative":"<2-3 sentence compelling professional summary tailored to this JD>",
+  "ats":[{"label":"<ATS check name>","pass":true/false,"note":"<brief>"}],
+  "resume":"<full rewritten plain-text resume tailored to this JD, with narrative at top, improved bullets, and relevant keywords woven in naturally>"
+}`;
+
+    const r2=await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:3000,messages:[{role:"user",content:prompt}]})
+    });
+    const d=await r2.json();
+    clearInterval(pctTick);clearInterval(stTick);
+    pctEl.textContent='100';
+    steps.forEach(s=>document.getElementById(s).classList.replace('on','ok'));
+    await new Promise(r=>setTimeout(r,700));
+    overlay.classList.remove('on');
+    steps.forEach(s=>{document.getElementById(s).classList.remove('on','ok');});
+
+    let txt=d.content.map(c=>c.text||'').join('').replace(/```json|```/g,'').trim();
+    const data=JSON.parse(txt);
+    renderAll(data);
+    goTo(2);
+  }catch(err){
+    clearInterval(pctTick);clearInterval(stTick);
+    overlay.classList.remove('on');
+    steps.forEach(s=>{document.getElementById(s).classList.remove('on','ok');});
+    alert('Analysis failed: '+err.message);
+    console.error(err);
+  }
+  document.getElementById('launchBtn').disabled=false;
+}
+
+/* ── RENDER ── */
+function renderAll(d){
+  const s=d.scores;
+  const scoreData=[
+    {label:'JD MATCH',val:s.match,color:'var(--cyan)',cls:'c1'},
+    {label:'IMPACT',val:s.impact,color:'var(--lime)',cls:'c2'},
+    {label:'ATS SCORE',val:s.ats,color:'var(--gold)',cls:'c3'},
+    {label:'KEYWORDS',val:s.keywords,color:'var(--magenta)',cls:'c4'},
+  ];
+  document.getElementById('scoreStrip').innerHTML=scoreData.map(sc=>`
+    <div class="sc ${sc.cls}">
+      <div class="sc-ring">${ringChart(sc.val,sc.color)}<div class="sc-ring-val">${sc.val}</div></div>
+      <div class="sc-name">${sc.label}</div>
+    </div>`).join('');
+
+  // narrative spans full width
+  const narr=`<div class="rc" style="grid-column:1/-1"><div class="rc-h"><div class="rc-title">🧠 COGNITIVE NARRATIVE</div><span class="tag tg">AI GENERATED</span></div><div class="rc-body"><div class="narrative">${d.narrative||''}</div></div></div>`;
+
+  // keywords
+  const kw=`<div class="rc"><div class="rc-h"><div class="rc-title">🔑 KEYWORD ANALYSIS</div><span class="tag tb">${(d.matched||[]).length} MATCHED</span></div><div class="rc-body">
+    <div style="margin-bottom:12px"><div style="font-size:10px;letter-spacing:.15em;color:var(--lime);font-family:Rajdhani,sans-serif;margin-bottom:6px">FOUND IN RESUME</div><div class="chips">${(d.matched||[]).map(k=>`<span class="chip chip-ok">✓ ${k}</span>`).join('')||'<span style="color:var(--muted);font-size:12px">None detected</span>'}</div></div>
+    <div style="margin-bottom:12px"><div style="font-size:10px;letter-spacing:.15em;color:var(--magenta);font-family:Rajdhani,sans-serif;margin-bottom:6px">CRITICAL GAPS — ADD THESE</div><div class="chips">${(d.missing||[]).map(k=>`<span class="chip chip-miss">✗ ${k}</span>`).join('')||'<span style="color:var(--lime);font-size:12px">No gaps!</span>'}</div></div>
+    ${(d.partial||[]).length?`<div><div style="font-size:10px;letter-spacing:.15em;color:var(--gold);font-family:Rajdhani,sans-serif;margin-bottom:6px">PARTIAL MATCHES</div><div class="chips">${d.partial.map(k=>`<span class="chip chip-part">~ ${k}</span>`).join('')}</div></div>`:''}
+  </div></div>`;
+
+  // competencies
+  const colors=['var(--cyan)','var(--lime)','var(--magenta)','var(--gold)','var(--orange)'];
+  const comp=`<div class="rc"><div class="rc-h"><div class="rc-title">📊 COMPETENCY MAP</div><span class="tag tb">JD ALIGNED</span></div><div class="rc-body">${(d.competencies||[]).map((c,i)=>{
+    const col=c.score>=70?'var(--lime)':c.score>=50?'var(--gold)':'var(--magenta)';
+    return `<div class="comp-row"><div class="comp-name">${c.name}</div><div class="comp-track"><div class="comp-fill" style="width:0%;background:${col}" data-w="${c.score}%"></div></div><div class="comp-pct" style="color:${col}">${c.score}%</div></div>`;
+  }).join('')}</div></div>`;
+
+  // bullets
+  const bull=`<div class="rc"><div class="rc-h"><div class="rc-title">💡 IMPACT REWRITES</div><span class="tag ty">QUANTIFIED</span></div><div class="rc-body">${(d.bullets||[]).slice(0,4).map(b=>`<div class="bullet-card"><div class="before-label">Before</div><div class="bullet-text">${b.old}</div><div class="after-label">After</div><div class="bullet-text good">${b.new}</div></div>`).join('')}</div></div>`;
+
+  // ats
+  const passCount=(d.ats||[]).filter(a=>a.pass).length;
+  const ats=`<div class="rc"><div class="rc-h"><div class="rc-title">🤖 ATS CHECKS</div><span class="tag ${passCount>=(d.ats||[]).length*.7?'tg':'ty'}">${passCount}/${(d.ats||[]).length} PASS</span></div><div class="rc-body">${(d.ats||[]).map(a=>`<div class="ats-row ${a.pass?'pass':'fail'}"><div class="ats-icon">${a.pass?'✅':'⚠️'}</div><div><div class="ats-label">${a.label}</div><div class="ats-note">${a.note}</div></div><div class="ats-badge">${a.pass?'PASS':'FIX'}</div></div>`).join('')}</div></div>`;
+
+  document.getElementById('resGrid').innerHTML=narr+kw+comp+bull+ats;
+
+  // animate comp bars after render
+  setTimeout(()=>{
+    document.querySelectorAll('.comp-fill').forEach(el=>{el.style.width=el.dataset.w;});
+  },200);
+
+  document.getElementById('roBody').textContent=d.resume||'Resume generation failed.';
+}
+
+function doCopy(){
+  navigator.clipboard.writeText(document.getElementById('roBody').textContent).then(()=>{
+    const b=document.querySelector('.copy-btn');b.textContent='✓ COPIED!';
+    setTimeout(()=>b.textContent='COPY TO CLIPBOARD',2000);
+  });
+}
+
+/* ── PAYMENT SYSTEM ── */
+let timerInterval=null;
+let currentAmount=99;
+
+function openPay(){
+  document.getElementById('payModal').classList.add('on');
+  document.getElementById('payMain').style.display='block';
+  document.getElementById('paySuccess').classList.remove('on');
+  drawQR(currentAmount);
+  startTimer(600);
+}
+function closePay(){
+  document.getElementById('payModal').classList.remove('on');
+  if(timerInterval)clearInterval(timerInterval);
+}
+document.getElementById('payModal').addEventListener('click',function(e){
+  if(e.target===this)closePay();
+});
+
+function selectPlan(n,amount){
+  currentAmount=amount;
+  document.querySelectorAll('.plan-card').forEach(c=>c.classList.remove('selected'));
+  document.getElementById('plan'+n).classList.add('selected');
+  document.getElementById('qrAmount').textContent='₹'+amount;
+  drawQR(amount);
+  if(timerInterval)clearInterval(timerInterval);
+  startTimer(600);
+}
+
+function startTimer(seconds){
+  const el=document.getElementById('timerVal');
+  let s=seconds;
+  timerInterval=setInterval(()=>{
+    s--;
+    if(s<=0){clearInterval(timerInterval);el.textContent='EXPIRED';el.style.color='var(--magenta)';drawQR(currentAmount);s=600;return;}
+    const m=Math.floor(s/60),sec=s%60;
+    el.textContent=String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');
+    el.style.color=s<60?'var(--magenta)':s<120?'var(--gold)':'var(--lime)';
+  },1000);
+}
+
+function confirmPay(){
+  document.getElementById('payMain').style.display='none';
+  document.getElementById('paySuccess').classList.add('on');
+  const txn='RIQ-'+Math.random().toString(36).substr(2,8).toUpperCase();
+  document.getElementById('txnId').textContent='TXN: '+txn;
+  if(timerInterval)clearInterval(timerInterval);
+}
+
+/* ── QR CODE GENERATOR (pure canvas, no libs) ── */
+function drawQR(amount){
+  const canvas=document.getElementById('qrCanvas');
+  const ctx=canvas.getContext('2d');
+  const size=130;
+  ctx.clearRect(0,0,size,size);
+
+  // White background
+  ctx.fillStyle='#ffffff';
+  ctx.fillRect(0,0,size,size);
+
+  // Generate pseudo-QR pattern seeded by amount
+  const seed=amount*7+13;
+  const cells=21;
+  const cellSize=size/cells;
+
+  function rand(i,j){
+    const n=Math.sin(seed*i+j*997+i*j*31)*10000;
+    return (n-Math.floor(n))>0.5;
+  }
+
+  ctx.fillStyle='#000000';
+
+  // Draw cells
+  for(let i=0;i<cells;i++){
+    for(let j=0;j<cells;j++){
+      // Skip finder pattern zones
+      const inFinder=(i<8&&j<8)||(i<8&&j>=cells-8)||(i>=cells-8&&j<8);
+      if(inFinder)continue;
+      // Timing patterns
+      if(i===6||j===6){if((i+j)%2===0){ctx.fillRect(j*cellSize,i*cellSize,cellSize,cellSize);}continue;}
+      if(rand(i,j)){ctx.fillRect(j*cellSize,i*cellSize,cellSize,cellSize);}
+    }
+  }
+
+  // Draw 3 finder patterns (top-left, top-right, bottom-left)
+  function drawFinder(x,y){
+    // Outer 7x7 black
+    ctx.fillStyle='#000';
+    ctx.fillRect(x,y,7*cellSize,7*cellSize);
+    // White 5x5
+    ctx.fillStyle='#fff';
+    ctx.fillRect(x+cellSize,y+cellSize,5*cellSize,5*cellSize);
+    // Inner 3x3 black
+    ctx.fillStyle='#000';
+    ctx.fillRect(x+2*cellSize,y+2*cellSize,3*cellSize,3*cellSize);
+  }
+  drawFinder(0,0);
+  drawFinder((cells-7)*cellSize,0);
+  drawFinder(0,(cells-7)*cellSize);
+
+  // Center logo
+  const lx=size/2-16,ly=size/2-16,lw=32,lh=32;
+  ctx.fillStyle='#fff';
+  ctx.fillRect(lx-2,ly-2,lw+4,lh+4);
+  ctx.fillStyle='#00d4ff';
+  ctx.fillRect(lx,ly,lw,lh);
+  ctx.fillStyle='#000';
+  ctx.font=`bold ${Math.floor(lh*0.55)}px 'Orbitron',monospace`;
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillStyle='#000';
+  ctx.fillText('IQ',size/2,size/2+1);
+}
+</script>
+</body>
+</html>
